@@ -15,7 +15,7 @@ public class ConsoleUI {
 
 
 
-    public static ConsoleUI getInstance(){
+    static ConsoleUI getInstance(){
         if (instance ==null){
             instance = new ConsoleUI();
         }
@@ -23,11 +23,10 @@ public class ConsoleUI {
     }
 
     public String promptInput(){
-        return scanner.next();
+        return scanner.nextLine();
     }
 
-
-    public Song promtSong(){
+    public Song promptSong(){
         String input = scanner.nextLine();
         String[] parts = input.split(",");
         return new Song(parts[0].trim(),parts[1].trim(),
@@ -35,9 +34,6 @@ public class ConsoleUI {
                 Double.parseDouble(parts[4].trim()),
                 Integer.parseInt(parts[5].trim()));
     }
-
-
-
 
     public void print(String message){
         System.out.println(message);

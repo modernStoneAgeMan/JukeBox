@@ -2,24 +2,18 @@ package org.jukebox;
 
 import java.util.Objects;
 
-public class Song implements Comparable<Song> {
+public class Song extends BaseMediaItem implements Comparable<Song> {
 
-    private final String title,artist,genre,id;
-    private final double durationSeconds;
+    private final String artist,genre;
     private final int bpm;
 
     public Song(String title, String artist, String genre, String id, double durationSeconds, int bpm) {
-        this.title = title;
+        super(id,title,durationSeconds);
         this.artist = artist;
         this.genre = genre;
-        this.id = id;
-        this.durationSeconds = durationSeconds;
         this.bpm = bpm;
     }
 
-    public String getTitle() {
-        return title;
-    }
 
     public String getArtist() {
         return artist;
@@ -29,28 +23,8 @@ public class Song implements Comparable<Song> {
         return genre;
     }
 
-    public String getId() {
-        return id;
-    }
-
-    public double getDurationSeconds() {
-        return durationSeconds;
-    }
-
     public int getBpm() {
         return bpm;
-    }
-
-    @Override
-    public String toString() {
-        return "Song{" +
-                "title='" + title + '\'' +
-                ", artist='" + artist + '\'' +
-                ", genre='" + genre + '\'' +
-                ", id='" + id + '\'' +
-                ", durationSeconds=" + durationSeconds +
-                ", bpm=" + bpm +
-                '}';
     }
 
     @Override
@@ -58,16 +32,28 @@ public class Song implements Comparable<Song> {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Song song = (Song) o;
-        return Objects.equals(id, song.id);
+        return Objects.equals(getId(), song.getId());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id);
+        return Objects.hash(getId());
     }
 
     @Override
     public int compareTo(Song other) {
-        return  this.id.compareTo(other.id);
+        return  this.getId().compareTo(other.getId());
+    }
+
+    @Override
+    public String describe() {
+        return "Song{" +
+                "title='" + getTitle() + '\'' +
+                ", artist='" + artist + '\'' +
+                ", genre='" + genre + '\'' +
+                ", id='" + getId() + '\'' +
+                ", durationSeconds=" + getDurationSeconds() +
+                ", bpm=" + bpm +
+                '}';
     }
 }

@@ -1,7 +1,6 @@
 package org.jukebox;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class Playlist {
@@ -33,8 +32,12 @@ public class Playlist {
         return name;
     }
 
+    public boolean removeById(String id){
+        return entries.removeIf(song -> song.getId().equals(id));
+    }
+
     public List<Song> getEntries(){
-        return Collections.unmodifiableList(entries);
+        return entries;
     }
 
 }
