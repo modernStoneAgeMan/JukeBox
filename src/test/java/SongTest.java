@@ -55,10 +55,10 @@ public class SongTest {
 
     @Test
     public void gettersReturnConstructorValues(){
-        assertEquals("Kabhi Kabhi Aditi",s1.getTitle());
+        assertEquals("Kabhi Kabhi Aditi",s1.getCollectionName());
         assertEquals("Rashid Ali",s1.getArtist());
         assertEquals("romantic/pop",s1.getGenre());
-        assertEquals("4",s1.getId());
+        assertEquals("4",s1.getTrackId());
         assertEquals(203.4,s1.getDurationSeconds(),0.0001);
         assertEquals(95,s1.getBpm());
     }

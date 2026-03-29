@@ -1,8 +1,10 @@
 package org.jukebox;
 
+import java.io.IOException;
+
 public interface Command {
 
-    String name();
-    String help();
-//    CommandResult execute(Context ctx, List<String>args);
+    String Key();
+    String description();
+    boolean execute(AppContext ctx) throws IOException, InterruptedException;
 }

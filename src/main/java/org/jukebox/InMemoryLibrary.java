@@ -7,14 +7,14 @@ import java.util.Optional;
 
 public class InMemoryLibrary implements Library{
 
-    Map<String,LibraryItem> itemsById = new HashMap<>();
+    Map<Integer,LibraryItem> itemsById = new HashMap<>();
 
     @Override
     public boolean add(LibraryItem libraryItem) {
-        if (libraryItem.getId() == null || libraryItem.getDurationSeconds() <0){
+        if (libraryItem.getTrackId() <= 0){
             return false;
         }
-        itemsById.putIfAbsent(libraryItem.getId(),libraryItem);
+        itemsById.putIfAbsent(libraryItem.getTrackId(),libraryItem);
         return true;
     }
 
@@ -36,7 +36,7 @@ public class InMemoryLibrary implements Library{
         if (keyword == null){
             return List.of();
         }
-        return itemsById.values().stream().filter(i->i.getTitle().contains(keyword)).toList();
+        return itemsById.values().stream().filter(i->i.getCollectionName().contains(keyword)).toList();
     }
 
     @Override

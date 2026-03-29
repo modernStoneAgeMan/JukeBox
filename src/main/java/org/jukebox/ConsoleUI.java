@@ -26,14 +26,14 @@ public class ConsoleUI {
         return scanner.nextLine();
     }
 
-    public Song promptSong(){
-        String input = scanner.nextLine();
-        String[] parts = input.split(",");
-        return new Song(parts[0].trim(),parts[1].trim(),
-                parts[2].trim(),parts[3].trim(),
-                Double.parseDouble(parts[4].trim()),
-                Integer.parseInt(parts[5].trim()));
-    }
+//    public Song promptSong(){
+//        String input = scanner.nextLine();
+//        String[] parts = input.split(",");
+//        return new Song(parts[0].trim(),parts[1].trim(),
+//                parts[2].trim(),parts[3].trim(),
+//                Double.parseDouble(parts[4].trim()),
+//                Integer.parseInt(parts[5].trim()));
+//    }
 
     public void print(String message){
         System.out.println(message);

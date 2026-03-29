@@ -1,10 +1,18 @@
 package org.jukebox;
 
 public interface LibraryItem {
-    public String getId();
-    public String getTitle();
+    public int getTrackId();
+    public String getCollectionName();
 
-    public double getDurationSeconds();
+    public String getKind();
 
+    public String getTrackName();
+    public String getCountry();
+    public String getArtworkUrl100();
+
+    public String getPrimaryGenreName();
+    public String getArtistName();
     public String describe();
+
+    public int getTrackTimeMillis();
 }

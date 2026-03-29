@@ -1,30 +1,59 @@
 package org.jukebox;
 
 abstract class BaseMediaItem implements LibraryItem {
-    private final String id, title;
-    private final double durationSeconds;
+    private final String collectionName,primaryGenreName,artistName,kind,trackName,country,artworkUrl100;
+    private final int trackId;
 
-    public BaseMediaItem(String id, String title, double durationSeconds){
-        this.id = id;
-        this. title = title;
-        this.durationSeconds = durationSeconds;
+    public BaseMediaItem(int trackId, String collectionName,String trackName,String country,String artworkUrl100,
+                         String primaryGenreName,String artistName,String kind){
+        this.trackId = trackId;
+        this.collectionName = collectionName;
+        this.trackName = trackName;
+        this.country = country;
+        this.artworkUrl100 = artworkUrl100;
+        this.primaryGenreName = primaryGenreName;
+        this.artistName = artistName;
+        this.kind = kind;
     }
 
     @Override
-    public String getId() {
-        return id;
+    public int getTrackId() {
+        return trackId;
     }
 
     @Override
-    public String getTitle() {
-        return title;
+    public String getCollectionName() {
+        return collectionName;
     }
 
     @Override
-    public double getDurationSeconds() {
-        return durationSeconds;
+    public String getPrimaryGenreName(){
+        return primaryGenreName;
     }
 
     @Override
-    public abstract String describe();
+    public String getArtistName(){
+        return artistName;
+    }
+
+    @Override
+    public String getKind(){
+        return kind;
+    }
+    @Override
+    public String getTrackName(){
+        return trackName;
+    }
+
+    @Override
+    public String getCountry(){
+        return country;
+    }
+
+    @Override
+    public String getArtworkUrl100(){
+        return artworkUrl100;
+    }
+
+
 }

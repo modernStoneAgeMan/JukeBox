@@ -1,27 +1,9 @@
 package org.jukebox;
 
-public class PodcastEpisode extends BaseMediaItem {
-    private String host,series;
-    public PodcastEpisode(String id, String title, double durationSeconds) {
-        super(id, title, durationSeconds);
-    }
+abstract class PodcastEpisode extends BaseMediaItem {
 
-    public String getHost(){
-        return host;
-    }
 
-    public String getSeries(){
-        return series;
-    }
-
-    @Override
-    public String describe() {
-        return "Song{" +
-                "title='" + getTitle() + '\'' +
-                ", host='" + host + '\'' +
-                ", series='" + series + '\'' +
-                ", id='" + getId() + '\'' +
-                ", durationSeconds=" + getDurationSeconds() +
-                '}';
+    public PodcastEpisode(int trackId, String collectionName, String trackName, String country, String artworkUrl100, String primaryGenreName, String artistName, String kind) {
+        super(trackId, collectionName, trackName, country, artworkUrl100, primaryGenreName, artistName, kind);
     }
 }

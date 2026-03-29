@@ -11,7 +11,7 @@ public enum MusicLibrary {
     }
 
     public boolean addSongs(Song song){
-        if (song.getId() == null|| song.getDurationSeconds() <=0){
+        if (song.getTrackId() != 0|| song.getTrackTimeMillis() <=0){
             return false;
         }
         return songs.add(song);
@@ -29,7 +29,7 @@ public enum MusicLibrary {
         List<Song> possibleMatches = new ArrayList<>();
         if (!songs.isEmpty()){
             for (Song song: songs) {
-                if(song.getTitle().toLowerCase().contains(keyword.toLowerCase())){
+                if(song.getCollectionName().toLowerCase().contains(keyword.toLowerCase())){
                      possibleMatches.add(song);
                 }
             }
@@ -39,7 +39,7 @@ public enum MusicLibrary {
 
     public Optional<Song> getById(String id){
         for (Song s:songs) {
-            if (Objects.equals(s.getId(), id)){
+            if (Objects.equals(s.getTrackId(), id)){
                 return Optional.of(s);
             }
         }
@@ -53,6 +53,7 @@ public enum MusicLibrary {
             case "BY_TITLE"-> songs.sort(SongComparators.BY_TITLE);
             case "BY_DURATION_ASC"-> songs.sort(SongComparators.BY_DURATION_ASC);
             case "BY_DURATION_DESC"-> songs.sort(SongComparators.BY_DURATION_DESC);
+            case "BY_ALBUM"-> songs.sort(SongComparators.BY_ALBUM);
             default -> songs.sort(Comparator.naturalOrder());
         }
     }
